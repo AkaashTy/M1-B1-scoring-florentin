@@ -12,6 +12,7 @@
 ## exp_000 — Dummy
 
 - **Date** (facultative) : 2026-12-01 16:06
+- **Configuration** : DummyClassifier(strategy="prior")
 - **Test** :
   - F1 macro : 0.4494
   - ROC-AUC : 0.5000
@@ -26,8 +27,9 @@
 - **Test interne** :
   - F1 macro : 0.5137
   - ROC-AUC : 0.7157
-- **Verdict** : ROC-AUC se rapproche de 1 ce qui veut dire que les exemples sont mieux classés de cette façon (mauvais payeurs mis en avant). Plus de tirage au sort!
-la F1 macro a fait une légère amélioration mais garde son défaut de 2017 a savoir répondre majoritairement remboursé. 
+- **Verdict** : Écarté
+ROC-AUC s'éloigne de 0.5 ce qui veut dire que les exemples ne sont plus classés au hasard.
+la F1 macro a fait une légère amélioration mais garde son défaut de 2017 à savoir répondre majoritairement remboursé. 
 EXP_001 fait mieux que le Dummy 
 
 ---
@@ -41,7 +43,7 @@ EXP_001 fait mieux que le Dummy
   - F1 macro : 0.6154
   - ROC-AUC : 0.7445
 - **Verdict** :EXP_002 fait mieux que EXP_001 (RETENU provisoirement)
-Meilleurs résultats du F1 macro et ROC-AUC. Le bond énorme de F1 macro laisse a penser que sa capacité a déterminer les positifs est supérieur (cas : Charged Off )
+Meilleurs résultats du F1 macro et ROC-AUC. Probablement l'utilisation de le class_weight="balanced" nous permet de mieux prendre en compte les disparités de volumes, étant donné que les positifs (Charged : off) ont plus de poids avec ce système il est aussi plus probable d'avoir des faux positifs (dans notre cas des clients corrects déclarés en défaut)
 ---
  
 ## 🏁 Évaluation finale sur holdout (modèle retenu)
@@ -101,17 +103,19 @@ Meilleurs résultats du F1 macro et ROC-AUC. Le bond énorme de F1 macro laisse 
 - **Date** : 2026-12-02 02:12
 - **Expérience retenue** : exp_002
 - **Modèle persisté** : `models/pyrenex_risk_v2.joblib`
-- **Données holdout** : `data/lending_club_holdout.csv` (sha256 …, n=…)
+- **Données holdout** : `data/lending_club_holdout.csv` (sha256 `b5ca9339a6ddc4303b73e7b7529329de44e1bcfe72371639eb3d4a8a6209fc77`, n=6000)
+- **Seuil de décision** : 0,5 (par défaut)
 - **Métriques** :
-  - F1 macro : …
-  - F1 défaut : …
-  - ROC-AUC : …
-  - Recall défaut : …
+  - F1 macro : 0.6106
+  - F1 défaut : 0.4349
+  - ROC-AUC : 0.7346
+  - Recall défaut : 0.6491
+  - Précision défaut : 0.3269
 - **Matrice de confusion** :
 
 |  | Pred Fully Paid | Pred Charged Off |
 |---|---|---|
-| **Vrai Fully Paid** | … | … |
-| **Vrai Charged Off** | … | … |
+| **Vrai Fully Paid** | 3423 (VN) | 1474 (FP) |
+| **Vrai Charged Off** | 387 (FN) | 716 (VP) |
 
 - **Comparaison baseline 2017** : (cf. `verdict.md`)
